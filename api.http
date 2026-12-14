@@ -1,0 +1,66 @@
+### Install the "REST Client" extension in VS Code, then click "Send Request" above each request.
+@baseUrl = http://localhost:3000
+
+### 1. CREATE a task (expect 201)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish REST API assignment",
+  "description": "Build Express + MongoDB API",
+  "dueDate": "2026-12-20"
+}
+
+### 1b. CREATE with NO title (expect 400)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "I forgot the title"
+}
+
+### 2. READ ALL (expect 200)
+GET {{baseUrl}}/api/tasks
+
+### 2b. READ ALL - only completed (expect 200)
+GET {{baseUrl}}/api/tasks?completed=true
+
+### 3. READ ONE (expect 200)
+GET {{baseUrl}}/api/tasks/6b1ff1a2882145869edab99a
+
+### 3b. READ ONE - id that does not exist (expect 404)
+GET {{baseUrl}}/api/tasks/64b7f0f0f0f0f0f0f0f0f0f0
+
+### 4. UPDATE with PATCH (expect 200)
+PATCH {{baseUrl}}/api/tasks/6b1ff1a2882145869edab99a
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### 4b. UPDATE with PUT (expect 200)
+PUT {{baseUrl}}/api/tasks/6b1ff1a2882145869edab99a
+Content-Type: application/json
+
+{
+  "title": "Finish REST API assignment (updated)",
+  "isCompleted": true
+}
+
+### 4c. UPDATE with invalid title - empty (expect 400)
+PATCH {{baseUrl}}/api/tasks/6b1ff1a2882145869edab99a
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### 5. DELETE (expect 200)
+DELETE {{baseUrl}}/api/tasks/6b1ff1a2882145869edab99a
+
+### 5b. GET the deleted task (expect 404)
+GET {{baseUrl}}/api/tasks/6b1ff1a2882145869edab99a
+
+### 6. Trigger the global error handler (expect 500, no stack trace)
+GET {{baseUrl}}/api/error-test
